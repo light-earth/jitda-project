@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "id": "5e8b9772-0cf1-404b-a101-4adf463a09cf",
+    "name": "1모둠",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:00:01.531824+00:00",
+    "updatedAt": "2026-12-14T07:00:01.531838+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": ""
+  },
+  {
+    "id": "3b144c2c-2943-4c01-bf91-f2e110c7c3d1",
+    "name": "1모둠",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:00:13.070558+00:00",
+    "updatedAt": "2026-12-14T07:00:24.949856+00:00",
+    "status": "탐구 중",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "이산화탄소는 증가, 산소는 감소",
+    "finalConclusion": ""
+  }
+]
