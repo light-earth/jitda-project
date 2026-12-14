@@ -40,12 +40,18 @@
     /* 모든 한글 화면 글꼴은 Pretendard로 통일합니다. */
     body,body *,input::placeholder,textarea::placeholder{font-family:Pretendard,sans-serif!important}
     .number-font,.step-number,.meter-value,.meter-unit,.meter-delta,.step-circle,.stat b,.unit-tag,.line-chart text,input[type="number"].text-input{font-family:'JetBrains Mono',monospace!important}
-    .landing-title{margin:0 0 34px;padding:34px 0 31px;border-bottom:1px solid #dbe3ed}
-    .landing-title .landing-kicker{margin:0 0 9px;color:#59708f;font-size:14px;font-weight:700;letter-spacing:.09em}
-    .landing-title h1{margin:0;color:#14213d;font-size:clamp(42px,5.2vw,64px);font-weight:800;letter-spacing:-.045em;line-height:1.12}
-    .landing-title h1 span{color:#2a6fdb}
+    .landing-title{position:relative;isolation:isolate;display:grid;place-items:center;min-height:290px;margin:0 0 34px;padding:48px 24px 52px;overflow:hidden;text-align:center;border:1px solid #dce6f2;border-radius:22px;background:radial-gradient(ellipse at 50% 90%,#d9e9ff 0,transparent 48%),linear-gradient(135deg,#fff 8%,#f5f9ff 55%,#edf4ff 100%);box-shadow:0 18px 48px #14213d0b;animation:title-arrive .75s cubic-bezier(.2,.75,.25,1) both}
+    .landing-title:before,.landing-title:after{position:absolute;z-index:-1;content:'';pointer-events:none}
+    .landing-title:before{width:310px;height:310px;right:-70px;top:-170px;border:1px solid #b7cdec99;border-radius:50%;box-shadow:0 0 0 24px #dce9fa45,0 0 0 49px #e6effb42}
+    .landing-title:after{width:210px;height:210px;left:-65px;bottom:-145px;border:1px solid #bdcfe866;border-radius:50%;box-shadow:0 0 0 20px #e5eef944}
+    .landing-title h1{margin:0;color:#14213d;font-size:clamp(48px,7vw,82px);font-weight:800;letter-spacing:-.055em;line-height:1.1;text-wrap:balance;text-shadow:0 3px 0 #fff,0 12px 30px #14213d14}
+    .landing-title h1 span{position:relative;display:inline-block;color:#2a6fdb}
+    .landing-title h1 span:after{position:absolute;content:'';height:8px;left:5%;right:5%;bottom:-12px;border-radius:9px;background:linear-gradient(90deg,#2a6fdb00,#2a6fdb66,#77b6ff66,#2a6fdb00);filter:blur(2px);animation:underline-glow 2.8s ease-in-out infinite alternate}
+    @keyframes title-arrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes underline-glow{from{opacity:.45;transform:scaleX(.72)}to{opacity:1;transform:scaleX(1)}}
     .workspace.is-setup{margin-top:0}
-    @media(max-width:600px){.landing-title{margin-bottom:22px;padding:24px 0 21px}.landing-title .landing-kicker{font-size:12px}.landing-title h1{font-size:clamp(34px,10vw,46px)}}
+    @media(max-width:600px){.landing-title{min-height:220px;margin-bottom:22px;padding:36px 14px 43px;border-radius:17px}.landing-title h1{font-size:clamp(40px,11vw,58px)}.landing-title h1 span:after{height:5px;bottom:-8px}}
+    @media(prefers-reduced-motion:reduce){.landing-title,.landing-title h1 span:after{animation:none!important}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
