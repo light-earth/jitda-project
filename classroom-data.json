@@ -71,5 +71,31 @@
       "flameOut": 75
     },
     "graphObservation": ","
+  },
+  {
+    "id": "086540e4-0c14-46cb-ae7c-8f8a73f2d0f7",
+    "name": "1모둠",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:23:32.799680+00:00",
+    "updatedAt": "2026-12-14T07:23:32.799698+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": ""
+  },
+  {
+    "id": "52612099-93dd-42a5-af8d-d658595b2b14",
+    "name": "2모둠",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:40:19.115335+00:00",
+    "updatedAt": "2026-12-14T07:40:19.115350+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": ""
   }
 ]
