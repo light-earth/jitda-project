@@ -15,6 +15,8 @@ DATA_FILE = ROOT / "classroom-data.json"
 TEACHER_PASSWORD = os.environ.get("TEACHER_PASSWORD", "1234")
 TEACHER_TOKEN = secrets.token_urlsafe(32)
 DATA_LOCK = threading.Lock()
+STAGE_LOCKS = {}
+STAGE_LOCK_TTL = 45
 UPSTAGE_SYSTEM_PROMPT = """너는 초등 5·6학년의 과학 실험 데이터 해석을 돕는 'AI 탐구 코치'야.
 학생은 센서로 직접 측정한 데이터를 가지고 있고, 너의 역할은 그 데이터를 근거로 학생이 스스로 해석하도록 질문하는 거야.
 
@@ -119,6 +121,7 @@ def summarize_group(group):
             else "학생 관찰 기록 미입력"
         ),
         "changeDirection": group.get("changeDirection", ""),
+        "changeDirections": group.get("changeDirections", {}),
         "firstConclusion": (
             group.get("firstConclusion", "")
             if len(str(group.get("firstConclusion", "")).strip()) >= 8
@@ -204,6 +207,82 @@ def ask_upstage(group, action):
     return answer
 
 
+def ask_conclusion_review(group, conclusion):
+    api_key = os.environ.get("UPSTAGE_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("업스테이지 API 키가 설정되지 않았어요.")
+    instructions = """결론 제출 전 AI 점검은 아래 4가지만 확인하고, 빠진 것만 질문으로 알려 줘. 결론을 대신 써 주지 마.
+
+1. 데이터 근거에 숫자와 단위가 있나요?
+2. 주장과 데이터 근거가 서로 맞나요?
+3. 까닭이 데이터의 변화와 이어지나요?
+4. 아쉬운 점(측정의 한계)이 적혀 있나요?
+
+모두 갖춰지면 "데이터로 말하는 멋진 결론이에요!"라고 하고 제출 버튼을 활성화해 줘.
+빠진 항목이 있으면 그 항목만 학생에게 질문으로 알려 줘. 결론 문장을 고쳐 쓰거나 대신 작성하지 마.
+출력은 반드시 JSON 하나로 해: {"ready": true 또는 false, "message": "학생에게 보여 줄 말", "missing": ["빠진 항목 질문"]}.
+초등학생이 읽기 쉬운 말로 간단히 써."""
+    payload = json.dumps(
+        {
+            "model": "solar-pro-4",
+            "messages": [
+                {"role": "system", "content": instructions},
+                {
+                    "role": "user",
+                    "content": json.dumps(
+                        {
+                            "experiment": summarize_group(group),
+                            "conclusion": conclusion,
+                        },
+                        ensure_ascii=False,
+                    ),
+                },
+            ],
+            "temperature": 0,
+            "max_tokens": 220,
+            "response_format": {"type": "json_object"},
+        }
+    ).encode("utf-8")
+    request = urllib.request.Request(
+        "https://api.upstage.ai/v1/chat/completions",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=35) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(
+            f"AI 점검 요청에 실패했어요. 상태 코드 {error.code}"
+        ) from error
+    except (urllib.error.URLError, TimeoutError) as error:
+        raise RuntimeError(
+            "AI 점검에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요."
+        ) from error
+    content = result.get("choices", [{}])[0].get("message", {}).get("content", "")
+    try:
+        review = json.loads(content)
+    except json.JSONDecodeError as error:
+        raise RuntimeError(
+            "AI 점검 결과를 읽지 못했어요. 다시 시도해 주세요."
+        ) from error
+    if not isinstance(review, dict) or not isinstance(review.get("ready"), bool):
+        raise RuntimeError("AI 점검 결과가 올바르지 않아요. 다시 시도해 주세요.")
+    if review["ready"]:
+        review["message"] = "데이터로 말하는 멋진 결론이에요!"
+        review["missing"] = []
+    else:
+        review["missing"] = [str(item) for item in review.get("missing", [])[:4]]
+        review["message"] = (
+            "\n".join(review["missing"]) or "빠진 내용이 있는지 다시 확인해 볼까요?"
+        )
+    return review
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -261,6 +340,27 @@ class Handler(SimpleHTTPRequestHandler):
                 if group
                 else self.send_json(404, {"error": "모둠 기록을 찾을 수 없어요."})
             )
+        if path.startswith("/api/groups/"):
+            group_id = unquote(path.rsplit("/", 1)[-1])
+            with DATA_LOCK:
+                groups = load_groups()
+                group = next(
+                    (item for item in groups if item.get("id") == group_id), None
+                )
+                lock_info = {}
+                for lock_key, lock in list(STAGE_LOCKS.items()):
+                    if lock["expiresAt"] <= datetime.now(timezone.utc).timestamp():
+                        del STAGE_LOCKS[lock_key]
+                    elif lock_key[0] == group_id:
+                        lock_info[lock_key[1]] = {
+                            "owner": lock["owner"],
+                            "expiresAt": lock["expiresAt"],
+                        }
+            return (
+                self.send_json(200, {"group": group, "locks": lock_info})
+                if group
+                else self.send_json(404, {"error": "모둠 기록을 찾을 수 없어요."})
+            )
         return super().do_GET()
 
     def do_POST(self):
@@ -278,9 +378,20 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/groups":
             name = str(data.get("name", "")).strip()[:32]
             experiment = str(data.get("experiment", ""))
+            class_no = str(data.get("classNo", "")).strip()[:3]
+            student_no = str(data.get("studentNo", "")).strip()[:3]
+            group_no = str(data.get("groupNo", "")).strip()[:3]
             if not name or experiment not in {"combustion", "temperature", "light"}:
                 return self.send_json(
                     400, {"error": "모둠 이름과 실험 주제를 확인해 주세요."}
+                )
+            if (
+                not class_no.isdigit()
+                or not student_no.isdigit()
+                or not group_no.isdigit()
+            ):
+                return self.send_json(
+                    400, {"error": "반, 번호, 모둠 번호를 숫자로 입력해 주세요."}
                 )
             with DATA_LOCK:
                 groups = load_groups()
@@ -288,7 +399,9 @@ class Handler(SimpleHTTPRequestHandler):
                     (
                         g
                         for g in reversed(groups)
-                        if g.get("name", "").casefold() == name.casefold()
+                        if g.get("classNo", "").casefold() == class_no.casefold()
+                        and g.get("groupNo", "").casefold() == group_no.casefold()
+                        and g.get("experiment") == experiment
                     ),
                     None,
                 )
@@ -297,6 +410,8 @@ class Handler(SimpleHTTPRequestHandler):
                 group = {
                     "id": str(uuid.uuid4()),
                     "name": name,
+                    "classNo": class_no,
+                    "groupNo": group_no,
                     "experiment": experiment,
                     "createdAt": now(),
                     "updatedAt": now(),
@@ -320,6 +435,80 @@ class Handler(SimpleHTTPRequestHandler):
             except RuntimeError as error:
                 return self.send_json(502, {"error": str(error)})
             return self.send_json(200, {"answer": answer})
+        if path == "/api/conclusion-review":
+            group = data.get("group")
+            conclusion = data.get("conclusion")
+            if not isinstance(group, dict) or not isinstance(conclusion, dict):
+                return self.send_json(400, {"error": "결론 입력 내용을 확인해 주세요."})
+            try:
+                review = ask_conclusion_review(group, conclusion)
+            except RuntimeError as error:
+                return self.send_json(502, {"error": str(error)})
+            return self.send_json(200, review)
+        if path.startswith("/api/groups/") and path.endswith("/lock"):
+            group_id = unquote(path.split("/")[-2])
+            stage = str(data.get("stage", ""))[:32]
+            owner = str(data.get("owner", ""))[:80]
+            token = str(data.get("token", ""))[:128]
+            if not stage or not owner:
+                return self.send_json(
+                    400, {"error": "작성자와 진행 단계를 확인해 주세요."}
+                )
+            now_epoch = datetime.now(timezone.utc).timestamp()
+            lock_key = (group_id, stage)
+            with DATA_LOCK:
+                groups = load_groups()
+                group = next(
+                    (item for item in groups if item.get("id") == group_id), None
+                )
+                if not group:
+                    return self.send_json(404, {"error": "모둠 기록을 찾을 수 없어요."})
+                current = STAGE_LOCKS.get(lock_key)
+                if current and current["expiresAt"] <= now_epoch:
+                    del STAGE_LOCKS[lock_key]
+                    current = None
+                if current and current["token"] != token:
+                    return self.send_json(
+                        409,
+                        {
+                            "error": "다른 학생이 이 단계를 작성 중이에요.",
+                            "owner": current["owner"],
+                            "expiresAt": current["expiresAt"],
+                            "group": group,
+                        },
+                    )
+                active_token = (
+                    token
+                    if current and current["token"] == token
+                    else secrets.token_urlsafe(24)
+                )
+                STAGE_LOCKS[lock_key] = {
+                    "owner": owner,
+                    "token": active_token,
+                    "expiresAt": now_epoch + STAGE_LOCK_TTL,
+                }
+                group.setdefault("stageWriters", {})[stage] = owner
+                group["updatedAt"] = now()
+                save_groups(groups)
+            return self.send_json(
+                200,
+                {"token": active_token, "expiresIn": STAGE_LOCK_TTL, "group": group},
+            )
+        return self.send_json(404, {"error": "요청한 주소를 찾을 수 없어요."})
+
+    def do_DELETE(self):
+        path = urlparse(self.path).path
+        if path.startswith("/api/groups/") and path.endswith("/lock"):
+            group_id = unquote(path.split("/")[-2])
+            data = self.read_json() or {}
+            stage = str(data.get("stage", ""))[:32]
+            token = str(data.get("token", ""))[:128]
+            lock_key = (group_id, stage)
+            with DATA_LOCK:
+                current = STAGE_LOCKS.get(lock_key)
+                if current and secrets.compare_digest(current["token"], token):
+                    del STAGE_LOCKS[lock_key]
+            return self.send_json(200, {"released": True})
         return self.send_json(404, {"error": "요청한 주소를 찾을 수 없어요."})
 
     def do_PUT(self):
@@ -340,13 +529,18 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(404, {"error": "모둠 기록을 찾을 수 없어요."})
             original = groups[index]
             for key in (
+                "classNo",
+                "groupNo",
                 "firstConclusion",
                 "finalConclusion",
                 "sensorData",
                 "graphData",
                 "graphObservation",
                 "changeDirection",
+                "changeDirections",
                 "conclusionParts",
+                "activeDraft",
+                "stageWriters",
                 "messages",
                 "coachStep",
                 "hintCount",

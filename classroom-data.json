@@ -97,5 +97,176 @@
     "messages": [],
     "firstConclusion": "",
     "finalConclusion": ""
+  },
+  {
+    "id": "c9e99260-cf0d-4069-883c-78953ba70902",
+    "name": "2모둠",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:41:45.794395+00:00",
+    "updatedAt": "2026-12-14T07:41:45.794406+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": ""
+  },
+  {
+    "id": "9df05c02-81e8-4e2b-a383-f077652c773d",
+    "name": "9반 6모둠",
+    "classNo": "9",
+    "groupNo": "6",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:50:47.830401+00:00",
+    "updatedAt": "2026-12-14T07:50:47.852324+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "9반 1번"
+    }
+  },
+  {
+    "id": "4c6f3f6f-a887-4d81-bf9c-9c7905b9f94e",
+    "name": "10반 1모둠",
+    "classNo": "10",
+    "groupNo": "1",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:51:04.327791+00:00",
+    "updatedAt": "2026-12-14T07:51:04.349627+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "10반 1번"
+    }
+  },
+  {
+    "id": "a1800782-67e3-4247-9624-2ff641718fe8",
+    "name": "10반 2모둠",
+    "classNo": "10",
+    "groupNo": "2",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:51:20.145866+00:00",
+    "updatedAt": "2026-12-14T07:53:14.481422+00:00",
+    "status": "결론 작성",
+    "coachStep": 5,
+    "hintCount": 0,
+    "messages": [
+      {
+        "role": "coach",
+        "stage": "데이터 확인",
+        "text": "10반 2모둠 친구들, 산소 센서 값은 0초에 20.9%에서 60초에 17%로 바뀌었고, 이산화탄소 센서 값은 0초에 450 ppm에서 60초에 7000 ppm으로 바뀌었네요. \n\n처음과 나중 값을 보고, 산소는 얼마나 줄었고 이산화탄소는 얼마나 늘었는지 각각 말해 볼 수 있을까요?",
+        "at": "2026-12-14T07:51:24.204Z"
+      }
+    ],
+    "firstConclusion": "촛불이 타면 산소는 줄고 이산화탄소는 늘어난다.",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "10반 3번",
+      "coach": "10반 3번",
+      "conclusion": "10반 4번"
+    },
+    "sensorData": {
+      "oxygenStart": 20.9,
+      "oxygenEnd": 17,
+      "co2Start": 450,
+      "co2End": 7000,
+      "flameOut": 60
+    },
+    "graphData": {
+      "xLabel": "시간(초)",
+      "series": [
+        {
+          "name": "산소",
+          "unit": "%",
+          "color": "oxygen",
+          "points": [
+            {
+              "x": 0,
+              "y": 20.9
+            },
+            {
+              "x": 60,
+              "y": 17
+            }
+          ]
+        },
+        {
+          "name": "이산화탄소",
+          "unit": "ppm",
+          "color": "co2",
+          "points": [
+            {
+              "x": 0,
+              "y": 450
+            },
+            {
+              "x": 60,
+              "y": 7000
+            }
+          ]
+        }
+      ]
+    },
+    "graphObservation": "60초에 촛불이 꺼진 뒤에는 센서 값이 거의 변하지 않았다.",
+    "changeDirection": "산소: 감소 · 이산화탄소: 증가",
+    "changeDirections": {
+      "oxygen": "감소",
+      "co2": "증가"
+    },
+    "activeDraft": "",
+    "conclusionParts": {
+      "claim": "촛불이 타면 산소는 줄고 이산화탄소는 늘어난다.",
+      "evidence": "산소 20.9%에서 17%로 줄고 이산화탄소는 450ppm에서 7000ppm으로 증가했다.",
+      "reason": "연소 과정에서 산소가 쓰이고 이산화탄소가 만들어졌다.",
+      "limitation": "통이 완전히 닫혔는지 확인하지 못했다."
+    }
+  },
+  {
+    "id": "e1b7fff6-a6cd-4f25-9722-ebe164733758",
+    "name": "11반 1모둠",
+    "classNo": "11",
+    "groupNo": "1",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:51:37.576848+00:00",
+    "updatedAt": "2026-12-14T07:52:07.619568+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "11반 1번"
+    },
+    "sensorData": {},
+    "graphData": {
+      "xLabel": "시간(초)",
+      "series": [
+        {
+          "name": "산소",
+          "unit": "%",
+          "color": "oxygen",
+          "points": []
+        },
+        {
+          "name": "이산화탄소",
+          "unit": "ppm",
+          "color": "co2",
+          "points": []
+        }
+      ]
+    },
+    "changeDirections": {
+      "oxygen": "감소",
+      "co2": "증가"
+    }
   }
 ]
