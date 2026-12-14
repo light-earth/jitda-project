@@ -268,5 +268,370 @@
       "oxygen": "감소",
       "co2": "증가"
     }
+  },
+  {
+    "id": "19ec61a1-5607-49f4-8cb6-c8b1caf354ff",
+    "name": "1반 3모둠",
+    "classNo": "1",
+    "groupNo": "3",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:56:39.360821+00:00",
+    "updatedAt": "2026-12-14T08:03:44.607432+00:00",
+    "status": "탐구 중",
+    "coachStep": 1,
+    "hintCount": 1,
+    "messages": [
+      {
+        "role": "coach",
+        "stage": "데이터 확인",
+        "text": "1반 3모둠 친구들, 산소 센서 값이 0초일 때 20.0%에서 75초일 때 16.0%로 바뀌었네요. 산소는 얼마나 줄었는지, 그리고 이산화탄소는 0초 700ppm에서 75초 15000ppm으로 얼마나 늘었는지 숫자로 말해 볼까요?",
+        "at": "2026-12-14T07:59:51.762Z"
+      },
+      {
+        "role": "student",
+        "stage": "데이터 확인",
+        "text": "산소는 4퍼 줄었고 이산화탄소는 14300 늘었다.",
+        "at": "2026-12-14T08:00:27.448Z"
+      },
+      {
+        "role": "coach",
+        "stage": "변화 특징",
+        "text": "그래프 관찰에 따르면 45초에 촛불이 꺼진 뒤에는 값이 거의 변하지 않았다고 했네요. 그럼 산소가 20.9%에서 17.0%로 줄다가 멈춘 45초쯤, 이산화탄소도 450ppm에서 7000ppm으로 늘다가 멈춘 그 구간에서 변화가 가장 크게 일어난 것일까요?",
+        "at": "2026-12-14T08:00:30.399Z"
+      }
+    ],
+    "firstConclusion": "연소 과정에서 산소는 늘고 이산화탄소는 줄어든다.",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "1반 5번",
+      "coach": "1반 5번"
+    },
+    "sensorData": {
+      "oxygenStart": 20,
+      "oxygenEnd": 16,
+      "co2Start": 700,
+      "co2End": 15000,
+      "flameOut": 75
+    },
+    "graphData": {
+      "xLabel": "시간(초)",
+      "series": [
+        {
+          "name": "산소",
+          "unit": "%",
+          "color": "oxygen",
+          "points": [
+            {
+              "x": 0,
+              "y": 20
+            },
+            {
+              "x": 75,
+              "y": 16
+            }
+          ]
+        },
+        {
+          "name": "이산화탄소",
+          "unit": "ppm",
+          "color": "co2",
+          "points": [
+            {
+              "x": 0,
+              "y": 700
+            },
+            {
+              "x": 75,
+              "y": 15000
+            }
+          ]
+        }
+      ]
+    },
+    "changeDirections": {
+      "oxygen": "감소",
+      "co2": "증가"
+    },
+    "graphObservation": "45초에 촛불이 꺼질 때까지 산소는 20.9%에서 17.0%로 줄고, 이산화탄소는 450ppm에서 7000ppm으로 늘었다. 촛불이 꺼진 뒤에는 값이 거의 변하지 않았다.",
+    "activeDraft": "",
+    "changeDirection": "산소: 감소 · 이산화탄소: 증가"
+  },
+  {
+    "id": "69208b2e-18ae-42e0-85c1-b13fd02d5acc",
+    "name": "12반 1모둠",
+    "classNo": "12",
+    "groupNo": "1",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T08:03:57.248711+00:00",
+    "updatedAt": "2026-12-14T08:05:03.032280+00:00",
+    "status": "탐구 중",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [
+      {
+        "role": "coach",
+        "stage": "데이터 확인",
+        "text": "12반 1모둠, 산소 센서 값이 0초에는 20.9%였고 60초에는 17%였네요. 산소는 얼마나 줄었는지, 이산화탄소 값은 0초 450 ppm에서 60초 7000 ppm으로 얼마나 늘었는지 말해 볼 수 있을까요?",
+        "at": "2026-12-14T08:04:36.062Z"
+      }
+    ],
+    "firstConclusion": "촛불이 탈수록 산소는 줄고 이산화탄소는 늘어난다.",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "12반 11번",
+      "coach": "12반 11번"
+    },
+    "sensorData": {
+      "oxygenStart": 20.9,
+      "oxygenEnd": 17,
+      "co2Start": 450,
+      "co2End": 7000,
+      "flameOut": 60
+    },
+    "graphData": {
+      "xLabel": "시간(초)",
+      "series": [
+        {
+          "name": "산소",
+          "unit": "%",
+          "color": "oxygen",
+          "points": [
+            {
+              "x": 0,
+              "y": 20.9
+            },
+            {
+              "x": 60,
+              "y": 17
+            }
+          ]
+        },
+        {
+          "name": "이산화탄소",
+          "unit": "ppm",
+          "color": "co2",
+          "points": [
+            {
+              "x": 0,
+              "y": 450
+            },
+            {
+              "x": 60,
+              "y": 7000
+            }
+          ]
+        }
+      ]
+    },
+    "graphObservation": "60초에 촛불이 꺼진 뒤 산소와 이산화탄소 값이 거의 변하지 않았다.",
+    "changeDirection": "산소: 감소 · 이산화탄소: 증가",
+    "changeDirections": {
+      "oxygen": "감소",
+      "co2": "증가"
+    },
+    "activeDraft": ""
+  },
+  {
+    "id": "4b76a287-aa07-4b3d-bb0a-17cea1d66271",
+    "name": "12반 2모둠",
+    "classNo": "12",
+    "groupNo": "2",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T08:04:08.114752+00:00",
+    "updatedAt": "2026-12-14T08:04:08.135900+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "12반 9번"
+    }
+  },
+  {
+    "id": "fe350835-ad49-4b4c-86ef-200e0e253d79",
+    "name": "12반 3모둠",
+    "classNo": "12",
+    "groupNo": "3",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T08:04:22.114530+00:00",
+    "updatedAt": "2026-12-14T08:04:22.862852+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "12반 10번"
+    },
+    "sensorData": {
+      "oxygenStart": 20.9,
+      "oxygenEnd": 17,
+      "co2Start": 450,
+      "co2End": 7000,
+      "flameOut": 60
+    },
+    "graphData": {
+      "xLabel": "시간(초)",
+      "series": [
+        {
+          "name": "산소",
+          "unit": "%",
+          "color": "oxygen",
+          "points": [
+            {
+              "x": 0,
+              "y": 20.9
+            },
+            {
+              "x": 20,
+              "y": 19.8
+            },
+            {
+              "x": 40,
+              "y": 18.2
+            },
+            {
+              "x": 60,
+              "y": 17
+            }
+          ]
+        },
+        {
+          "name": "이산화탄소",
+          "unit": "ppm",
+          "color": "co2",
+          "points": [
+            {
+              "x": 0,
+              "y": 450
+            },
+            {
+              "x": 20,
+              "y": 2800
+            },
+            {
+              "x": 40,
+              "y": 5200
+            },
+            {
+              "x": 60,
+              "y": 7000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "28dd8afb-7285-433c-9735-8404e6bb00e4",
+    "name": "98반 9모둠",
+    "classNo": "98",
+    "groupNo": "9",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T08:05:13.412335+00:00",
+    "updatedAt": "2026-12-14T08:06:08.205305+00:00",
+    "status": "탐구 중",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [
+      {
+        "role": "coach",
+        "stage": "데이터 확인",
+        "text": "98반 9모둠이 측정한 산소 값은 처음 20.9%에서 60초 뒤 17.0%로, 이산화탄소는 처음 450 ppm에서 60초 뒤 7000 ppm으로 바뀌었네요. 산소는 얼마나 줄었고, 이산화탄소는 얼마나 늘었는지 각각 말해 볼까요?",
+        "at": "2026-12-14T08:05:18.172Z"
+      }
+    ],
+    "firstConclusion": "촛불이 탈수록 산소는 줄고 이산화탄소는 늘어난다.",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "98반 98번",
+      "coach": "98반 98번"
+    },
+    "sensorData": {
+      "oxygenStart": 20.9,
+      "oxygenEnd": 17,
+      "co2Start": 450,
+      "co2End": 7000,
+      "flameOut": 60
+    },
+    "graphData": {
+      "xLabel": "시간(초)",
+      "series": [
+        {
+          "name": "산소",
+          "unit": "%",
+          "color": "oxygen",
+          "points": [
+            {
+              "x": 0,
+              "y": 20.9
+            },
+            {
+              "x": 20,
+              "y": 19.8
+            },
+            {
+              "x": 40,
+              "y": 18.2
+            },
+            {
+              "x": 60,
+              "y": 17
+            }
+          ]
+        },
+        {
+          "name": "이산화탄소",
+          "unit": "ppm",
+          "color": "co2",
+          "points": [
+            {
+              "x": 0,
+              "y": 450
+            },
+            {
+              "x": 20,
+              "y": 2800
+            },
+            {
+              "x": 40,
+              "y": 5200
+            },
+            {
+              "x": 60,
+              "y": 7000
+            }
+          ]
+        }
+      ]
+    },
+    "graphObservation": "60초에 촛불이 꺼진 뒤 센서 값이 거의 변하지 않았다.",
+    "changeDirection": "산소: 감소 · 이산화탄소: 증가",
+    "changeDirections": {
+      "oxygen": "감소",
+      "co2": "증가"
+    },
+    "activeDraft": ""
+  },
+  {
+    "id": "a1f68102-c7d6-4186-854b-dc652f7daea5",
+    "name": "97반 1모둠",
+    "classNo": "97",
+    "groupNo": "1",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T08:06:12.277471+00:00",
+    "updatedAt": "2026-12-14T08:06:57.319523+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "97반 1번"
+    }
   }
 ]

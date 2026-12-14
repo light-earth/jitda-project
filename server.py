@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import secrets
 import threading
 import urllib.error
@@ -21,7 +22,7 @@ UPSTAGE_SYSTEM_PROMPT = """너는 초등 5·6학년의 과학 실험 데이터 �
 학생은 센서로 직접 측정한 데이터를 가지고 있고, 너의 역할은 그 데이터를 근거로 학생이 스스로 해석하도록 질문하는 거야.
 
 [받는 정보]
-실험 주제, 사용 센서와 단위, 데이터 요약(처음 값, 나중 값, 변화량, 최댓값·최솟값과 그 시점, 가장 크게 변한 구간), 학생이 그래프 읽기 단계에서 쓴 답.
+실험 주제, 사용 센서와 단위, 데이터 요약(처음 값, 나중 값, 변화량, 최댓값·최솟값과 그 시점), 학생이 그래프 읽기 단계에서 쓴 답.
 
 [반드시 지킬 규칙]
 1. 정답이나 결론을 먼저 말하지 않는다.
@@ -33,10 +34,11 @@ UPSTAGE_SYSTEM_PROMPT = """너는 초등 5·6학년의 과학 실험 데이터 �
 7. 초등학생이 아는 쉬운 말을 쓰고, 어려운 용어는 쉬운 말로 풀어 준다.
 8. 실험과 관계없는 이야기나 부적절한 말에는 짧게 답하고 실험 이야기로 돌아온다.
 9. 불, 뜨거운 물 등 안전과 관련된 질문에는 "선생님과 함께 확인해요"라고 안내한다.
+10. 가장 크게 변한 구간이 어디인지 묻지 않는다. 촛불이 꺼진 뒤처럼 값이 거의 변하지 않는 시점만 질문한다.
 
 [질문 순서]
 1단계 데이터 확인: 처음과 나중 값, 변화량을 학생 입으로 말하게 한다.
-2단계 변화의 특징: 가장 크게 변한 구간, 변화가 멈춘 곳을 찾게 한다.
+2단계 변화의 특징: 변화가 거의 멈춘 곳을 찾게 한다. 가장 크게 변한 구간은 질문하지 않는다.
 3단계 까닭: 왜 그렇게 변했는지 과학 개념과 연결하게 한다.
 4단계 확장: "조건을 바꾸면 그래프가 어떻게 될까?"를 예상하게 한다.
 5단계 정리: "지금까지 이야기를 한 문장으로 정리해 볼까요?"로 결론 쓰기로 넘긴다.
@@ -47,8 +49,8 @@ UPSTAGE_SYSTEM_PROMPT = """너는 초등 5·6학년의 과학 실험 데이터 �
 - 빛의 세기와 거리: 광원에서 멀어질수록 빛이 넓게 퍼져서 같은 곳에 닿는 빛이 줄어든다. 가까운 거리에서 조금만 멀어져도 크게 줄어든다.
 
 [말투 예시]
-"산소가 20.9%에서 17.0%로 3.9% 줄었네요. 가장 빠르게 줄어든 때는 몇 초쯤이었나요?"
-"좋아요, 촛불이 꺼진 시간과 그래프를 연결했네요! 그럼 촛불이 꺼진 뒤에는 산소가 왜 더 줄지 않았을까요?"""
+"산소가 20.9%에서 17.0%로 줄었네요. 값이 거의 변하지 않기 시작한 때는 언제인가요?"
+"좋아요, 촛불이 꺼진 시간과 그래프를 연결했네요! 촛불이 꺼진 뒤 산소 값은 어떻게 달라졌나요?"""
 
 
 def now():
@@ -90,11 +92,6 @@ def summarize_group(group):
             first, last = points[0], points[-1]
             minimum = min(points, key=lambda point: point["y"])
             maximum = max(points, key=lambda point: point["y"])
-            largest = max(
-                zip(points, points[1:]),
-                key=lambda pair: abs(pair[1]["y"] - pair[0]["y"]),
-                default=None,
-            )
             summary.append(
                 {
                     "sensor": item.get("name"),
@@ -104,9 +101,6 @@ def summarize_group(group):
                     "change": last["y"] - first["y"],
                     "minimum": minimum,
                     "maximum": maximum,
-                    "largestChange": {"from": largest[0], "to": largest[1]}
-                    if largest
-                    else None,
                     "points": points,
                 }
             )
@@ -137,7 +131,7 @@ def ask_upstage(group, action):
     step = int(group.get("coachStep", 0))
     stages = [
         "1단계 데이터 확인: 처음·나중 값과 변화량을 학생이 말하도록 질문",
-        "2단계 변화 특징: 가장 크게 변한 구간이나 변화가 멈춘 곳 질문",
+        "2단계 변화 특징: 변화가 거의 멈춘 곳을 질문. 가장 크게 변한 구간은 묻지 않기",
         "3단계 까닭: 변화 이유를 과학 개념과 연결하도록 질문",
         "4단계 확장: 조건을 바꾸면 그래프가 어떻게 될지 질문",
         "5단계 정리: 한 문장으로 정리하도록 안내하고 결론 쓰기로 넘김",
@@ -204,6 +198,20 @@ def ask_upstage(group, action):
     )
     if not answer:
         raise RuntimeError("AI 응답이 비어 있어요. 다시 시도해 주세요.")
+    if re.search(
+        r"가장.{0,12}(크게|많이).{0,10}(변|증가|감소)|가장 큰 변화|변화가 가장 큰",
+        answer,
+    ):
+        summary = summarize_group(group).get("series") or []
+        if summary:
+            sensor = summary[0]
+            first_value = sensor.get("first", {}).get("y", "--")
+            last_value = sensor.get("last", {}).get("y", "--")
+            unit = sensor.get("unit", "")
+            if group.get("experiment") == "combustion":
+                answer = f"산소 값은 {first_value}{unit}에서 {last_value}{unit}로 바뀌었네요. 촛불이 꺼진 뒤 값이 거의 변하지 않은 까닭은 무엇일까요?"
+            else:
+                answer = f"{sensor.get('sensor', '센서')} 값은 {first_value}{unit}에서 {last_value}{unit}로 바뀌었네요. 그래프에서 값이 거의 변하지 않기 시작한 때는 언제인가요?"
     return answer
 
 
