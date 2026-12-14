@@ -162,6 +162,8 @@ class Handler(SimpleHTTPRequestHandler):
             for key in (
                 "firstConclusion",
                 "finalConclusion",
+                "sensorData",
+                "graphObservation",
                 "messages",
                 "coachStep",
                 "hintCount",

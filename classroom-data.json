@@ -24,5 +24,31 @@
     "messages": [],
     "firstConclusion": "이산화탄소는 증가, 산소는 감소",
     "finalConclusion": ""
+  },
+  {
+    "id": "3b82ce64-376c-459e-abde-98a0b09f3e76",
+    "name": "1모둠",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:09:34.150743+00:00",
+    "updatedAt": "2026-12-14T07:09:34.150756+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": ""
+  },
+  {
+    "id": "e0644dda-46bf-4462-ad0a-b7ce2425b2aa",
+    "name": "1모둠",
+    "experiment": "temperature",
+    "createdAt": "2026-12-14T07:10:03.470768+00:00",
+    "updatedAt": "2026-12-14T07:10:03.470781+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "",
+    "finalConclusion": ""
   }
 ]
