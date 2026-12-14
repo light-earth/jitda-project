@@ -50,5 +50,26 @@
     "messages": [],
     "firstConclusion": "",
     "finalConclusion": ""
+  },
+  {
+    "id": "358eee1b-9713-412e-b1e8-ae7f965685ca",
+    "name": "1모둠",
+    "experiment": "combustion",
+    "createdAt": "2026-12-14T07:15:31.999022+00:00",
+    "updatedAt": "2026-12-14T07:19:13.311694+00:00",
+    "status": "탐구 중",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": ".",
+    "finalConclusion": "",
+    "sensorData": {
+      "oxygenStart": 20,
+      "oxygenEnd": 16,
+      "co2Start": 2000,
+      "co2End": 15000,
+      "flameOut": 75
+    },
+    "graphObservation": ","
   }
 ]
