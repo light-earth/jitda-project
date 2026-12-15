@@ -641,7 +641,7 @@
     "groupNo": "2",
     "experiment": "combustion",
     "createdAt": "2026-12-15T06:37:24.482286+00:00",
-    "updatedAt": "2026-12-15T06:50:10.426511+00:00",
+    "updatedAt": "2026-12-15T07:04:21.432882+00:00",
     "status": "첫 결론 작성",
     "coachStep": 0,
     "hintCount": 0,
@@ -1886,6 +1886,284 @@
       "sensorOrderAdjusted": false
     },
     "graphObservation": "60초 뒤에는 센서 값이 거의 변하지 않았다.",
+    "changeDirection": "산소: 감소 · 이산화탄소: 증가",
+    "changeDirections": {
+      "oxygen": "감소",
+      "co2": "증가"
+    },
+    "activeDraft": ""
+  },
+  {
+    "id": "f5b8a7c7-b3f1-461e-bd11-e3ce9c9a3c62",
+    "name": "87반 1모둠",
+    "classNo": "87",
+    "groupNo": "1",
+    "experiment": "combustion",
+    "createdAt": "2026-12-15T07:03:17.022481+00:00",
+    "updatedAt": "2026-12-15T07:03:18.026171+00:00",
+    "status": "첫 결론 작성",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "산소가 줄고 이산화탄소가 증가한다.",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "87반 1번"
+    },
+    "sensorData": {
+      "oxygenStart": 450,
+      "oxygenEnd": 7000,
+      "co2Start": 20.9,
+      "co2End": 17,
+      "flameOut": 60
+    },
+    "graphData": {
+      "xLabel": "시간(초)",
+      "series": [
+        {
+          "name": "산소",
+          "unit": "%",
+          "color": "oxygen",
+          "points": [
+            {
+              "x": 0,
+              "y": 450
+            },
+            {
+              "x": 60,
+              "y": 7000
+            }
+          ]
+        },
+        {
+          "name": "이산화탄소",
+          "unit": "ppm",
+          "color": "co2",
+          "points": [
+            {
+              "x": 0,
+              "y": 20.9
+            },
+            {
+              "x": 60,
+              "y": 17
+            }
+          ]
+        }
+      ]
+    },
+    "graphObservation": "60초 뒤 값 변화가 멈췄다.",
+    "changeDirections": {
+      "oxygen": "감소",
+      "co2": "증가"
+    },
+    "activeDraft": "첫 결론 작성 중 · 산소가 줄고 이산화탄소가 증가한다."
+  },
+  {
+    "id": "a3b1b2ce-092e-4b24-a514-544ae58caabb",
+    "name": "86반 1모둠",
+    "classNo": "86",
+    "groupNo": "1",
+    "experiment": "combustion",
+    "createdAt": "2026-12-15T07:03:41.103417+00:00",
+    "updatedAt": "2026-12-15T07:03:41.698490+00:00",
+    "status": "그래프 읽기",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "산소가 줄고 이산화탄소가 증가한다.",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "86반 1번",
+      "graph": "86반 1번"
+    },
+    "sensorData": {
+      "oxygenStart": 20.9,
+      "oxygenEnd": 17,
+      "co2Start": 450,
+      "co2End": 7000,
+      "flameOut": 60
+    },
+    "graphData": {
+      "xLabel": "시간(초)",
+      "series": [
+        {
+          "name": "산소",
+          "unit": "%",
+          "color": "oxygen",
+          "points": [
+            {
+              "x": 0,
+              "y": 20.9
+            },
+            {
+              "x": 60,
+              "y": 17
+            }
+          ]
+        },
+        {
+          "name": "이산화탄소",
+          "unit": "ppm",
+          "color": "co2",
+          "points": [
+            {
+              "x": 0,
+              "y": 450
+            },
+            {
+              "x": 60,
+              "y": 7000
+            }
+          ]
+        }
+      ]
+    },
+    "graphObservation": "60초 뒤 값 변화가 멈췄다.",
+    "changeDirection": "산소: 감소 · 이산화탄소: 증가",
+    "changeDirections": {
+      "oxygen": "감소",
+      "co2": "증가"
+    },
+    "activeDraft": ""
+  },
+  {
+    "id": "24e83ed7-8380-4e4a-ad2d-fae99cc4d960",
+    "name": "85반 1모둠",
+    "classNo": "85",
+    "groupNo": "1",
+    "experiment": "combustion",
+    "createdAt": "2026-12-15T07:03:54.139904+00:00",
+    "updatedAt": "2026-12-15T07:03:54.672183+00:00",
+    "status": "그래프 읽기",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [],
+    "firstConclusion": "산소가 줄고 이산화탄소가 증가한다.",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "85반 1번",
+      "graph": "85반 1번"
+    },
+    "sensorData": {
+      "oxygenStart": 20.9,
+      "oxygenEnd": 17,
+      "co2Start": 450,
+      "co2End": 7000,
+      "flameOut": 60
+    },
+    "graphData": {
+      "xLabel": "시간(초)",
+      "series": [
+        {
+          "name": "산소",
+          "unit": "%",
+          "color": "oxygen",
+          "points": [
+            {
+              "x": 0,
+              "y": 20.9
+            },
+            {
+              "x": 60,
+              "y": 17
+            }
+          ]
+        },
+        {
+          "name": "이산화탄소",
+          "unit": "ppm",
+          "color": "co2",
+          "points": [
+            {
+              "x": 0,
+              "y": 450
+            },
+            {
+              "x": 60,
+              "y": 7000
+            }
+          ]
+        }
+      ]
+    },
+    "graphObservation": "60초 뒤 값 변화가 멈췄다.",
+    "changeDirection": "산소: 감소 · 이산화탄소: 증가",
+    "changeDirections": {
+      "oxygen": "감소",
+      "co2": "증가"
+    },
+    "activeDraft": ""
+  },
+  {
+    "id": "18488812-f260-4763-8c3c-055ff91c2b58",
+    "name": "84반 1모둠",
+    "classNo": "84",
+    "groupNo": "1",
+    "experiment": "combustion",
+    "createdAt": "2026-12-15T07:04:04.670711+00:00",
+    "updatedAt": "2026-12-15T07:04:21.167453+00:00",
+    "status": "탐구 중",
+    "coachStep": 0,
+    "hintCount": 0,
+    "messages": [
+      {
+        "role": "coach",
+        "stage": "데이터 확인",
+        "text": "84반 1모둠이 측정했네요. 0초일 때 산소는 20.9%, 이산화탄소는 450 ppm이었는데, 60초일 때 산소는 17%, 이산화탄소는 7000 ppm이었어요. 산소와 이산화탄소가 각각 얼마나 변했는지 말해 볼 수 있나요?",
+        "at": "2026-12-15T07:04:10.052Z"
+      }
+    ],
+    "firstConclusion": "산소가 줄고 이산화탄소가 증가한다.",
+    "finalConclusion": "",
+    "stageWriters": {
+      "data": "84반 1번",
+      "graph": "84반 1번",
+      "coach": "84반 1번"
+    },
+    "sensorData": {
+      "oxygenStart": 20.9,
+      "oxygenEnd": 17,
+      "co2Start": 450,
+      "co2End": 7000,
+      "flameOut": 60
+    },
+    "graphData": {
+      "xLabel": "시간(초)",
+      "series": [
+        {
+          "name": "산소",
+          "unit": "%",
+          "color": "oxygen",
+          "points": [
+            {
+              "x": 0,
+              "y": 20.9
+            },
+            {
+              "x": 60,
+              "y": 17
+            }
+          ]
+        },
+        {
+          "name": "이산화탄소",
+          "unit": "ppm",
+          "color": "co2",
+          "points": [
+            {
+              "x": 0,
+              "y": 450
+            },
+            {
+              "x": 60,
+              "y": 7000
+            }
+          ]
+        }
+      ]
+    },
+    "graphObservation": "60초 뒤 값 변화가 멈췄다.",
     "changeDirection": "산소: 감소 · 이산화탄소: 증가",
     "changeDirections": {
       "oxygen": "감소",
